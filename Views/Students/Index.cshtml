@@ -1,0 +1,43 @@
+﻿@model List<redis.Models.StudentViewModel>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="container mt-4">
+
+    <!-- Source Banner -->
+    <div class="alert @(ViewBag.Source.ToString().Contains("CACHE") ? "alert-success" : "alert-warning")">
+        <strong>Data Source:</strong> @ViewBag.Source
+        @if (ViewBag.Source.ToString().Contains("DATABASE"))
+        {
+            <span class="ms-2 text-muted">(will be cached for 30 seconds)</span>
+        }
+    </div>
+
+    <h2>Students</h2>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Id</td>
+                    <td>@s.Name</td>
+                    <td>@s.Email</td>
+                    <td>@s.Department</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/Departments" class="btn btn-secondary">View Departments</a>
+</div>

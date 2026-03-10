@@ -1,0 +1,39 @@
+﻿@model List<Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="container mt-4">
+
+    <!-- Source Banner -->
+    <div class="alert @(ViewBag.Source.ToString().Contains("CACHE") ? "alert-success" : "alert-warning")">
+        <strong>Data Source:</strong> @ViewBag.Source
+        @if (ViewBag.Source.ToString().Contains("DATABASE"))
+        {
+            <span class="ms-2 text-muted">(will be cached for 30 seconds)</span>
+        }
+    </div>
+
+    <h2>Departments</h2>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dept in Model)
+            {
+                <tr>
+                    <td>@dept.Id</td>
+                    <td>@dept.Name</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="/Students" class="btn btn-primary">View Students</a>
+</div>
